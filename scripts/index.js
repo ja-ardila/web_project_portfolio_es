@@ -48,3 +48,19 @@ colorSchemeQuery.addEventListener("change", (event) => {
 });
 
 updateThemeToggle();
+
+document.querySelectorAll(".project-card__more").forEach((button) => {
+  const dialog = document.getElementById(button.getAttribute("aria-controls"));
+  const content = dialog.querySelector(".project-dialog__body");
+
+  button.addEventListener("click", () => {
+    dialog.showModal();
+    content.scrollTop = 0;
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+});

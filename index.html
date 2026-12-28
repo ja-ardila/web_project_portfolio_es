@@ -253,18 +253,77 @@
                   <li class="project-card__tech">Playwright</li>
                 </ul>
                 <p class="project-card__description">
-                  Frontend web administrativo para una comercializadora con
-                  operación multinacional. Permite gestionar proveedores,
-                  vendedores y productos, realizar cargas masivas desde Excel,
-                  crear planes y reportes de venta, consultar inventario y
-                  generar rutas de entrega.
+                  Desarrollé el panel web de CCP para que los administradores
+                  pudieran consultar existencias por bodega, asignar metas de
+                  venta y generar rutas de entrega.
                 </p>
-                <p class="project-card__description">
-                  Mi aporte se concentró en la aplicación Angular: integración
-                  con las APIs del sistema, autenticación y rutas protegidas,
-                  formularios validados, soporte para español, inglés y
-                  portugués, modo de alto contraste y pruebas unitarias y E2E.
-                </p>
+                <button
+                  class="project-card__more"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="details-ccp"
+                  aria-label="Leer más sobre CCP — Plataforma de gestión comercial"
+                >
+                  Leer más <span aria-hidden="true">→</span>
+                </button>
+
+                <dialog
+                  class="project-dialog"
+                  id="details-ccp"
+                  aria-labelledby="title-ccp"
+                >
+                  <div class="project-dialog__panel">
+                    <header class="project-dialog__header">
+                      <h3 class="project-dialog__title" id="title-ccp">
+                        CCP — Plataforma de gestión comercial
+                      </h3>
+                      <form method="dialog">
+                        <button
+                          class="project-dialog__close"
+                          type="submit"
+                          aria-label="Cerrar ventana"
+                          autofocus
+                        >
+                          ×
+                        </button>
+                      </form>
+                    </header>
+                    <div class="project-dialog__body" tabindex="0">
+                      <h4 class="project-dialog__heading">El problema</h4>
+                      <p class="project-dialog__text">
+                        CCP distribuye productos en varios países. Para confirmar
+                        un pedido, el equipo de ventas necesitaba saber qué
+                        bodega tenía suficientes unidades. A su vez, el personal
+                        de bodega necesitaba ubicar el producto en los estantes.
+                      </p>
+                      <h4 class="project-dialog__heading">Mi responsabilidad en el equipo</h4>
+                      <p class="project-dialog__text">
+                        El equipo dividió la plataforma en tres partes: el
+                        servidor, la aplicación móvil y el panel web. Me
+                        encargué del panel en Angular. Lo conecté con las API
+                        del equipo y desarrollé los formularios de registro, la
+                        carga masiva de productos desde Excel y la consulta de
+                        inventario. También adapté la interfaz a tres idiomas
+                        e incorporé un modo de alto contraste.
+                      </p>
+                      <h4 class="project-dialog__heading">Cómo resolví la búsqueda</h4>
+                      <p class="project-dialog__text">
+                        Permití buscar por nombre o código de barras. Organicé
+                        los resultados por bodega y mostré la cantidad
+                        disponible junto con el pasillo, el estante y el nivel.
+                        Así, quien prepara el pedido puede localizar el producto
+                        desde la misma consulta.
+                      </p>
+                      <h4 class="project-dialog__heading">Cómo lo comprobé</h4>
+                      <p class="project-dialog__text">
+                        Con Playwright automaticé la búsqueda de un producto
+                        recién registrado por nombre y por código. También probé
+                        el caso de un producto inexistente para comprobar que la
+                        interfaz mostrara el aviso correspondiente.
+                      </p>
+                    </div>
+                  </div>
+                </dialog>
 
                 <div class="project-card__footer">
                   <p class="project-card__status">
@@ -320,17 +379,76 @@
                   <li class="project-card__tech">MongoDB</li>
                 </ul>
                 <p class="project-card__description">
-                  Red social privada para crear una cuenta, administrar el
-                  perfil y compartir una galería personal de lugares. Integra
-                  un cliente React con una API REST propia construida con
-                  Express, TypeScript y MongoDB.
+                  Construí una aplicación para guardar fotos de lugares en una
+                  galería privada. Desarrollé la interfaz y la API para que cada
+                  persona pudiera editar su perfil y administrar sus propias
+                  fotos.
                 </p>
-                <p class="project-card__description">
-                  Incluye autenticación JWT, contraseñas protegidas con bcrypt,
-                  rutas privadas, autorización por propiedad de recursos,
-                  edición de perfil, creación y eliminación de tarjetas,
-                  gestión de Me gusta y manejo centralizado de errores.
-                </p>
+                <button
+                  class="project-card__more"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="details-around"
+                  aria-label="Leer más sobre Around the U.S."
+                >
+                  Leer más <span aria-hidden="true">→</span>
+                </button>
+
+                <dialog
+                  class="project-dialog"
+                  id="details-around"
+                  aria-labelledby="title-around"
+                >
+                  <div class="project-dialog__panel">
+                    <header class="project-dialog__header">
+                      <h3 class="project-dialog__title" id="title-around">
+                        Around the U.S.
+                      </h3>
+                      <form method="dialog">
+                        <button
+                          class="project-dialog__close"
+                          type="submit"
+                          aria-label="Cerrar ventana"
+                          autofocus
+                        >
+                          ×
+                        </button>
+                      </form>
+                    </header>
+                    <div class="project-dialog__body" tabindex="0">
+                      <h4 class="project-dialog__heading">El problema</h4>
+                      <p class="project-dialog__text">
+                        Cada persona debía poder volver a su galería después de
+                        cerrar el navegador y encontrar sus fotos. Al mismo
+                        tiempo, una cuenta debía tener acceso únicamente a su
+                        propia colección.
+                      </p>
+                      <h4 class="project-dialog__heading">Qué desarrollé</h4>
+                      <p class="project-dialog__text">
+                        Creé el registro, el inicio de sesión y la edición del
+                        perfil en React. Construí la API con Express y guardé los
+                        perfiles y los enlaces de las fotos en MongoDB. Cuando
+                        una persona vuelve a la aplicación, verifico su sesión
+                        en el servidor antes de cargar su galería.
+                      </p>
+                      <h4 class="project-dialog__heading">Cómo protegí las fotos</h4>
+                      <p class="project-dialog__text">
+                        Una persona puede enviar una solicitud de borrado
+                        directamente al servidor, aunque la interfaz oculte el
+                        botón. Por eso hice que la API comprobara quién había
+                        iniciado sesión y quién era el dueño de la foto antes de
+                        permitir el cambio.
+                      </p>
+                      <h4 class="project-dialog__heading">Cómo lo comprobé</h4>
+                      <p class="project-dialog__text">
+                        En Postman intenté eliminar una foto desde otra cuenta.
+                        La API rechazó la operación con el código 403 y conservó
+                        la foto. También comprobé que una solicitud sin sesión
+                        válida recibiera el código 401.
+                      </p>
+                    </div>
+                  </div>
+                </dialog>
 
                 <div class="project-card__footer">
                   <p class="project-card__status">
@@ -385,17 +503,76 @@
                   <li class="project-card__tech">PokéAPI</li>
                 </ul>
                 <p class="project-card__description">
-                  Enciclopedia web de los 151 Pokémon de Kanto con búsqueda por
-                  nombre o número, filtros por tipo, ordenamiento y carga
-                  incremental. Cada ficha presenta habilidades, estadísticas,
-                  hábitat, generación y descripciones localizadas.
+                  Desarrollé un catálogo de los 151 Pokémon de Kanto. Desde las
+                  primeras 12 fichas, puedes buscar por nombre o número y
+                  filtrar por cualquiera de los 17 tipos presentes en la región.
                 </p>
-                <p class="project-card__description">
-                  La capa de datos normaliza las respuestas de PokéAPI, gestiona
-                  errores y cancelaciones, y usa caché en memoria. Los modales
-                  incorporan cierre por teclado, restauración del foco y estados
-                  accesibles de carga, error y resultados vacíos.
-                </p>
+                <button
+                  class="project-card__more"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="details-poke"
+                  aria-label="Leer más sobre Poké Library"
+                >
+                  Leer más <span aria-hidden="true">→</span>
+                </button>
+
+                <dialog
+                  class="project-dialog"
+                  id="details-poke"
+                  aria-labelledby="title-poke"
+                >
+                  <div class="project-dialog__panel">
+                    <header class="project-dialog__header">
+                      <h3 class="project-dialog__title" id="title-poke">
+                        Poké Library
+                      </h3>
+                      <form method="dialog">
+                        <button
+                          class="project-dialog__close"
+                          type="submit"
+                          aria-label="Cerrar ventana"
+                          autofocus
+                        >
+                          ×
+                        </button>
+                      </form>
+                    </header>
+                    <div class="project-dialog__body" tabindex="0">
+                      <h4 class="project-dialog__heading">El problema</h4>
+                      <p class="project-dialog__text">
+                        Pikachu es el número 25 de la Pokédex. Si el filtro de
+                        tipo eléctrico solo revisara las primeras 12 tarjetas,
+                        dejaría fuera a Pikachu y mostraría una lista vacía.
+                        Quería que cada filtro cubriera todo el catálogo desde
+                        la primera consulta.
+                      </p>
+                      <h4 class="project-dialog__heading">Qué desarrollé</h4>
+                      <p class="project-dialog__text">
+                        Construí el catálogo y las fichas de detalle con React y
+                        TypeScript. Integré PokéAPI y adapté sus respuestas para
+                        mostrar nombres, imágenes, habilidades y estadísticas en
+                        un formato común. Para las descripciones, di prioridad
+                        al español y usé el inglés como alternativa.
+                      </p>
+                      <h4 class="project-dialog__heading">Cómo resolví el filtrado</h4>
+                      <p class="project-dialog__text">
+                        Preparé un índice que relaciona cada tipo con los
+                        números de sus Pokémon. Al elegir un tipo, la aplicación
+                        consulta hasta 12 coincidencias por vez. Así se puede
+                        explorar ese grupo sin cargar primero los 151 Pokémon.
+                      </p>
+                      <h4 class="project-dialog__heading">Qué pasa si falla una consulta</h4>
+                      <p class="project-dialog__text">
+                        Dejé la consulta de la descripción y el hábitat para
+                        cuando se abre la ficha. Si falla, la persona puede
+                        reintentar esa parte mientras sigue viendo las
+                        estadísticas. Al cerrar la ficha, el foco vuelve a la
+                        tarjeta elegida.
+                      </p>
+                    </div>
+                  </div>
+                </dialog>
 
                 <div class="project-card__footer">
                   <p class="project-card__status">
@@ -438,16 +615,74 @@
                   <li class="project-card__tech">BEM</li>
                 </ul>
                 <p class="project-card__description">
-                  Landing page creada desde cero a partir de un brief de diseño.
-                  Incluye estructura semántica, secciones responsivas,
-                  contenidos multimedia, un formulario de reserva y estilos
-                  organizados con metodología BEM.
+                  Convertí el diseño de la cafetería Triple Espresso en una
+                  página donde los visitantes pueden consultar el horario y la
+                  dirección, y completar un formulario de reserva.
                 </p>
-                <p class="project-card__description">
-                  El proyecto consolidó fundamentos de HTML y CSS, uso de
-                  Flexbox, componentes reutilizables y publicación continua con
-                  GitHub Pages.
-                </p>
+                <button
+                  class="project-card__more"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="details-cafe"
+                  aria-label="Leer más sobre la página web de una cafetería"
+                >
+                  Leer más <span aria-hidden="true">→</span>
+                </button>
+
+                <dialog
+                  class="project-dialog"
+                  id="details-cafe"
+                  aria-labelledby="title-cafe"
+                >
+                  <div class="project-dialog__panel">
+                    <header class="project-dialog__header">
+                      <h3 class="project-dialog__title" id="title-cafe">
+                        Página web de una cafetería
+                      </h3>
+                      <form method="dialog">
+                        <button
+                          class="project-dialog__close"
+                          type="submit"
+                          aria-label="Cerrar ventana"
+                          autofocus
+                        >
+                          ×
+                        </button>
+                      </form>
+                    </header>
+                    <div class="project-dialog__body" tabindex="0">
+                      <h4 class="project-dialog__heading">El objetivo</h4>
+                      <p class="project-dialog__text">
+                        Quien planea una visita a Triple Espresso necesita saber
+                        dónde queda la cafetería, cuándo abre y cómo solicitar
+                        una mesa. El reto era dar acceso a esos datos desde la
+                        portada y respetar el diseño recibido.
+                      </p>
+                      <h4 class="project-dialog__heading">Qué desarrollé</h4>
+                      <p class="project-dialog__text">
+                        Maqueté la página con HTML y CSS. Coloqué los horarios y
+                        la dirección en la portada y añadí un enlace que lleva
+                        directamente al formulario. Usé Flexbox para distribuir
+                        el contenido y organicé los estilos de la navegación, el
+                        formulario y el pie de página con la metodología BEM.
+                      </p>
+                      <h4 class="project-dialog__heading">Cómo guié la reserva</h4>
+                      <p class="project-dialog__text">
+                        Asocié cada campo con su etiqueta e incorporé controles
+                        de fecha, hora y correo electrónico. Usé la validación
+                        del navegador para exigir los datos de contacto y
+                        limitar cada solicitud a grupos de una a ocho personas.
+                      </p>
+                      <h4 class="project-dialog__heading">Alcance de la demo</h4>
+                      <p class="project-dialog__text">
+                        Publiqué la página en GitHub Pages. La demo permite
+                        completar y validar el formulario. La disponibilidad de
+                        mesas y la confirmación de reservas quedan pendientes de
+                        integrar con un servidor.
+                      </p>
+                    </div>
+                  </div>
+                </dialog>
 
                 <div class="project-card__footer">
                   <p class="project-card__status">
