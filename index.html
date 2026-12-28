@@ -3,42 +3,74 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Juan Andrés Ardila | Portafolio</title>
+    <meta
+      name="description"
+      content="Portafolio de Juan Andrés Ardila, desarrollador full-stack con experiencia en React, Angular, TypeScript y Node.js."
+    />
+    <title>Juan Andrés Ardila | Desarrollador Full-Stack</title>
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("portfolio-theme");
+          const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+            .matches
+            ? "dark"
+            : "light";
+          document.documentElement.dataset.theme = savedTheme || systemTheme;
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="./styles/index.css" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <script src="./scripts/index.js" defer></script>
   </head>
   <body>
     <div class="page">
+      <div class="page__toolbar">
+        <button class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">☀</span>
+          <span class="theme-toggle__label">Tema claro</span>
+        </button>
+      </div>
+
       <header class="hero">
         <div class="hero__content">
+          <p class="hero__eyebrow">Hola, soy</p>
           <h1 class="hero__title">Juan Andrés<br />Ardila</h1>
 
           <p class="hero__subtitle">
-            Desarrollador Full-Stack Junior | TypeScript, React, Node.js
+            Desarrollador Full-Stack | TypeScript, React, Angular y Node.js
           </p>
 
           <p class="hero__description">
-            Desarrollador web junior con experiencia práctica creando interfaces
-            limpias y responsivas con HTML, CSS, JavaScript y React, así como
-            implementando lógica básica de back-end. Ha trabajado en proyectos
-            formativos que siguen procesos reales de desarrollo, usando Git,
-            GitHub y Figma. Disfruta colaborar en equipo, mantener un código
-            claro y resolver problemas de forma estructurada. Motivado por
-            seguir aprendiendo, asumir nuevos retos y aprovechar oportunidades
-            para crecer como desarrollador.
+            Desarrollo aplicaciones web de extremo a extremo, desde interfaces
+            responsivas y accesibles hasta APIs REST con autenticación y
+            persistencia de datos. He trabajado con React, Angular, TypeScript,
+            Node.js y MongoDB en proyectos individuales y de equipo, aplicando
+            validaciones, pruebas automatizadas y una organización de código
+            clara. Me motiva convertir necesidades complejas en experiencias
+            simples, útiles y confiables.
           </p>
 
           <nav class="hero__links" aria-label="Enlaces principales">
-            <a class="hero__link" href="./cv.pdf" target="_blank">
-              <span class="hero__link-text">Descargar CV</span>
+            <a
+              class="hero__link"
+              href="./cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="hero__link-text">Ver CV</span>
             </a>
 
             <a
               class="hero__link"
               href="https://github.com/ja-ardila"
               target="_blank"
+              rel="noopener noreferrer"
             >
-              <span class="hero__link-text">Enlace a GitHub</span>
+              <span class="hero__link-text">GitHub</span>
             </a>
 
             <a class="hero__link" href="mailto:juanandres9923@hotmail.com">
@@ -50,117 +82,222 @@
         <img
           class="hero__image"
           src="./images/profile.png"
-          alt="Foto de perfil de Juan Andrés Ardila"
+          alt="Juan Andrés Ardila"
         />
       </header>
 
       <main>
         <section class="skills" aria-labelledby="skills-title">
-          <h2 class="section-title" id="skills-title">
-            Habilidades y herramientas
-          </h2>
+          <div class="section-heading">
+            <h2 class="section-title" id="skills-title">
+              Habilidades y herramientas
+            </h2>
+            <p class="section-heading__description">
+              Tecnologías que he aplicado en productos full-stack, interfaces
+              empresariales y flujos de calidad de software.
+            </p>
+          </div>
 
           <ul class="skills__list">
             <li class="skills__item">
-              <img class="skills__icon" src="./images/html.svg" alt="HTML" />
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/html.svg" alt="" />
+              </span>
+              <span class="skills__name">HTML5</span>
             </li>
             <li class="skills__item">
-              <img class="skills__icon" src="./images/css.svg" alt="CSS" />
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/css.svg" alt="" />
+              </span>
+              <span class="skills__name">CSS3</span>
             </li>
             <li class="skills__item">
-              <img
-                class="skills__icon"
-                src="./images/javascript.svg"
-                alt="JavaScript"
-              />
+              <span class="skills__icon-wrap">
+                <img
+                  class="skills__icon"
+                  src="./images/javascript.svg"
+                  alt=""
+                />
+              </span>
+              <span class="skills__name">JavaScript</span>
             </li>
             <li class="skills__item">
-              <img class="skills__icon" src="./images/git.svg" alt="Git" />
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/typescript.svg" alt="" />
+              </span>
+              <span class="skills__name">TypeScript</span>
             </li>
             <li class="skills__item">
-              <img
-                class="skills__icon"
-                src="./images/github.svg"
-                alt="GitHub"
-              />
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/react.svg" alt="" />
+              </span>
+              <span class="skills__name">React</span>
             </li>
             <li class="skills__item">
-              <img class="skills__icon" src="./images/react.svg" alt="React" />
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/angular.svg" alt="" />
+              </span>
+              <span class="skills__name">Angular</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/nodejs.svg" alt="" />
+              </span>
+              <span class="skills__name">Node.js</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img
+                  class="skills__icon skills__icon_type_express"
+                  src="./images/skills/express.svg"
+                  alt=""
+                />
+              </span>
+              <span class="skills__name">Express</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/mongodb.svg" alt="" />
+              </span>
+              <span class="skills__name">MongoDB</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/git.svg" alt="" />
+              </span>
+              <span class="skills__name">Git</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap skills__icon-wrap_type_dark">
+                <img class="skills__icon" src="./images/github.svg" alt="" />
+              </span>
+              <span class="skills__name">GitHub</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/vitejs.svg" alt="" />
+              </span>
+              <span class="skills__name">Vite</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/docker.svg" alt="" />
+              </span>
+              <span class="skills__name">Docker</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/api.svg" alt="" />
+              </span>
+              <span class="skills__name">REST APIs</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/playwright.svg" alt="" />
+              </span>
+              <span class="skills__name">Playwright</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap skills__icon-wrap_type_pair">
+                <img class="skills__icon" src="./images/skills/jasmine.svg" alt="" />
+                <img class="skills__icon" src="./images/skills/karma.svg" alt="" />
+              </span>
+              <span class="skills__name">Jasmine / Karma</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/devices.svg" alt="" />
+              </span>
+              <span class="skills__name">Responsive / BEM</span>
+            </li>
+            <li class="skills__item">
+              <span class="skills__icon-wrap">
+                <img class="skills__icon" src="./images/skills/figma.svg" alt="" />
+              </span>
+              <span class="skills__name">Figma</span>
             </li>
           </ul>
         </section>
 
         <section class="projects" aria-labelledby="projects-title">
-          <h2 class="section-title" id="projects-title">
-            Proyectos destacados
-          </h2>
+          <div class="section-heading">
+            <h2 class="section-title" id="projects-title">
+              Proyectos destacados
+            </h2>
+            <p class="section-heading__description">
+              Una selección de aplicaciones que muestran mi trabajo en
+              frontend, backend, integración de APIs y calidad de software.
+            </p>
+          </div>
 
           <div class="projects__grid">
             <article class="project-card">
               <div class="project-card__media">
                 <img
                   class="project-card__image"
-                  src="./images/project-cafe.png"
-                  alt="Captura del proyecto de cafetería"
+                  src="./images/project-ccp.png"
+                  alt="Interfaz de generación de rutas de entrega de CCP"
                 />
-
-                <div
-                  class="project-card__tech-icons"
-                  aria-label="Tecnologías usadas"
-                >
-                  <img
-                    class="project-card__tech-icon"
-                    src="./images/html.svg"
-                    alt="HTML"
-                  />
-                  <img
-                    class="project-card__tech-icon"
-                    src="./images/css.svg"
-                    alt="CSS"
-                  />
-                </div>
               </div>
 
               <div class="project-card__content">
-                <h3 class="project-card__title">Página web de una cafetería</h3>
-
+                <p class="project-card__eyebrow">
+                  Proyecto final de maestría · Trabajo en equipo
+                </p>
+                <h3 class="project-card__title">
+                  CCP — Plataforma de gestión comercial
+                </h3>
+                <ul class="project-card__tech-list" aria-label="Tecnologías">
+                  <li class="project-card__tech">Angular</li>
+                  <li class="project-card__tech">TypeScript</li>
+                  <li class="project-card__tech">Playwright</li>
+                </ul>
                 <p class="project-card__description">
-                  Desarrollo de una landing page responsiva para una cafetería
-                  siguiendo un brief de diseño. Incluye estructura semántica,
-                  maquetación con Flexbox, creación de secciones nuevas y un
-                  formulario de contacto funcional.
+                  Frontend web administrativo para una comercializadora con
+                  operación multinacional. Permite gestionar proveedores,
+                  vendedores y productos, realizar cargas masivas desde Excel,
+                  crear planes y reportes de venta, consultar inventario y
+                  generar rutas de entrega.
+                </p>
+                <p class="project-card__description">
+                  Mi aporte se concentró en la aplicación Angular: integración
+                  con las APIs del sistema, autenticación y rutas protegidas,
+                  formularios validados, soporte para español, inglés y
+                  portugués, modo de alto contraste y pruebas unitarias y E2E.
                 </p>
 
-                <p class="project-card__description" style="margin-top: 0">
-                  Logro: implementé desde cero el diseño completo de la página,
-                  organicé el proyecto con buenas prácticas y publiqué la
-                  versión final utilizando GitHub Pages.
-                </p>
-
-                <div class="project-card__links">
-                  <a
-                    class="project-card__link project-card__link_type_demo"
-                    href="https://ja-ardila.github.io/web_project_coffeeshop_es/"
-                    target="_blank"
-                  >
-                    <span
-                      class="project-card__link-icon project-card__link-icon_type_external"
-                      aria-hidden="true"
-                    ></span>
-                    Demo en vivo
-                  </a>
-
-                  <a
-                    class="project-card__link project-card__link_type_github"
-                    href="https://github.com/ja-ardila/web_project_coffeeshop_es"
-                    target="_blank"
-                  >
-                    <span
-                      class="project-card__link-icon project-card__link-icon_type_github"
-                      aria-hidden="true"
-                    ></span>
-                    GitHub
-                  </a>
+                <div class="project-card__footer">
+                  <p class="project-card__status">
+                    <span class="project-card__status-dot"></span>
+                    Código disponible · demo no pública
+                  </p>
+                  <div class="project-card__links">
+                    <a
+                      class="project-card__link project-card__link_type_demo"
+                      href="./guia-usuario-ccp.pdf"
+                      aria-label="Ver guía (PDF) de usuario de CCP"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span
+                        class="project-card__link-icon project-card__link-icon_type_external"
+                        aria-hidden="true"
+                      ></span>
+                      Ver guía (PDF)
+                    </a>
+                    <a
+                      class="project-card__link project-card__link_type_github"
+                      href="https://github.com/MISO-GRUPO19/proyecto-final-MISO-frontend-web"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span
+                        class="project-card__link-icon project-card__link-icon_type_github"
+                        aria-hidden="true"
+                      ></span>
+                      Ver código
+                    </a>
+                  </div>
                 </div>
               </div>
             </article>
@@ -169,58 +306,182 @@
               <div class="project-card__media">
                 <img
                   class="project-card__image"
-                  src="./images/project-placeholder.png"
-                  alt="Captura del segundo proyecto"
+                  src="./images/project-around-full.png"
+                  alt="Perfil y galería de lugares de Around the U.S."
                 />
-
-                <div
-                  class="project-card__tech-icons"
-                  aria-label="Tecnologías usadas"
-                >
-                  <img
-                    class="project-card__tech-icon"
-                    src="./images/javascript.svg"
-                    alt="JavaScript"
-                  />
-                  <img
-                    class="project-card__tech-icon"
-                    src="./images/react.svg"
-                    alt="React"
-                  />
-                </div>
               </div>
 
               <div class="project-card__content">
-                <h3 class="project-card__title">Mi proyecto</h3>
-
+                <p class="project-card__eyebrow">Aplicación full-stack</p>
+                <h3 class="project-card__title">Around the U.S.</h3>
+                <ul class="project-card__tech-list" aria-label="Tecnologías">
+                  <li class="project-card__tech">React</li>
+                  <li class="project-card__tech">Node.js</li>
+                  <li class="project-card__tech">MongoDB</li>
+                </ul>
                 <p class="project-card__description">
-                  Descripción del proyecto
+                  Red social privada para crear una cuenta, administrar el
+                  perfil y compartir una galería personal de lugares. Integra
+                  un cliente React con una API REST propia construida con
+                  Express, TypeScript y MongoDB.
+                </p>
+                <p class="project-card__description">
+                  Incluye autenticación JWT, contraseñas protegidas con bcrypt,
+                  rutas privadas, autorización por propiedad de recursos,
+                  edición de perfil, creación y eliminación de tarjetas,
+                  gestión de Me gusta y manejo centralizado de errores.
                 </p>
 
-                <div class="project-card__links">
-                  <a
-                    class="project-card__link project-card__link_type_demo"
-                    href="#"
-                    target="_blank"
-                  >
+                <div class="project-card__footer">
+                  <p class="project-card__status">
+                    <span class="project-card__status-dot"></span>
+                    Demo en video · servicios en pausa
+                  </p>
+                  <div class="project-card__links">
+                    <a
+                      class="project-card__link project-card__link_type_demo"
+                      href="https://youtu.be/XO9nbR_X7DA"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span
+                        class="project-card__link-icon project-card__link-icon_type_external"
+                        aria-hidden="true"
+                      ></span>
+                      Ver demo
+                    </a>
+                    <a
+                      class="project-card__link project-card__link_type_github"
+                      href="https://github.com/ja-ardila/web_project_around_full"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span
+                        class="project-card__link-icon project-card__link-icon_type_github"
+                        aria-hidden="true"
+                      ></span>
+                      Ver código
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-card__media">
+                <img
+                  class="project-card__image"
+                  src="./images/project-poke-library.jpg"
+                  alt="Página principal de Poké Library"
+                />
+              </div>
+
+              <div class="project-card__content">
+                <p class="project-card__eyebrow">Frontend con API pública</p>
+                <h3 class="project-card__title">Poké Library</h3>
+                <ul class="project-card__tech-list" aria-label="Tecnologías">
+                  <li class="project-card__tech">React</li>
+                  <li class="project-card__tech">TypeScript</li>
+                  <li class="project-card__tech">PokéAPI</li>
+                </ul>
+                <p class="project-card__description">
+                  Enciclopedia web de los 151 Pokémon de Kanto con búsqueda por
+                  nombre o número, filtros por tipo, ordenamiento y carga
+                  incremental. Cada ficha presenta habilidades, estadísticas,
+                  hábitat, generación y descripciones localizadas.
+                </p>
+                <p class="project-card__description">
+                  La capa de datos normaliza las respuestas de PokéAPI, gestiona
+                  errores y cancelaciones, y usa caché en memoria. Los modales
+                  incorporan cierre por teclado, restauración del foco y estados
+                  accesibles de carga, error y resultados vacíos.
+                </p>
+
+                <div class="project-card__footer">
+                  <p class="project-card__status">
+                    <span class="project-card__status-dot"></span>
+                    En desarrollo · código disponible
+                  </p>
+                  <div class="project-card__links">
+                    <a
+                      class="project-card__link project-card__link_type_github"
+                      href="https://github.com/ja-ardila/project-poke-library"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span
+                        class="project-card__link-icon project-card__link-icon_type_github"
+                        aria-hidden="true"
+                      ></span>
+                      Ver código
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-card__media">
+                <img
+                  class="project-card__image"
+                  src="./images/project-cafe.png"
+                  alt="Página web de una cafetería"
+                />
+              </div>
+
+              <div class="project-card__content">
+                <p class="project-card__eyebrow">Landing page responsiva</p>
+                <h3 class="project-card__title">Página web de una cafetería</h3>
+                <ul class="project-card__tech-list" aria-label="Tecnologías">
+                  <li class="project-card__tech">HTML</li>
+                  <li class="project-card__tech">CSS</li>
+                  <li class="project-card__tech">BEM</li>
+                </ul>
+                <p class="project-card__description">
+                  Landing page creada desde cero a partir de un brief de diseño.
+                  Incluye estructura semántica, secciones responsivas,
+                  contenidos multimedia, un formulario de reserva y estilos
+                  organizados con metodología BEM.
+                </p>
+                <p class="project-card__description">
+                  El proyecto consolidó fundamentos de HTML y CSS, uso de
+                  Flexbox, componentes reutilizables y publicación continua con
+                  GitHub Pages.
+                </p>
+
+                <div class="project-card__footer">
+                  <p class="project-card__status">
                     <span
-                      class="project-card__link-icon project-card__link-icon_type_external"
-                      aria-hidden="true"
+                      class="project-card__status-dot project-card__status-dot_type_live"
                     ></span>
                     Demo en vivo
-                  </a>
-
-                  <a
-                    class="project-card__link project-card__link_type_github"
-                    href="#"
-                    target="_blank"
-                  >
-                    <span
-                      class="project-card__link-icon project-card__link-icon_type_github"
-                      aria-hidden="true"
-                    ></span>
-                    GitHub
-                  </a>
+                  </p>
+                  <div class="project-card__links">
+                    <a
+                      class="project-card__link project-card__link_type_demo"
+                      href="https://ja-ardila.github.io/web_project_coffeeshop_es/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span
+                        class="project-card__link-icon project-card__link-icon_type_external"
+                        aria-hidden="true"
+                      ></span>
+                      Ver demo
+                    </a>
+                    <a
+                      class="project-card__link project-card__link_type_github"
+                      href="https://github.com/ja-ardila/web_project_coffeeshop_es"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span
+                        class="project-card__link-icon project-card__link-icon_type_github"
+                        aria-hidden="true"
+                      ></span>
+                      Ver código
+                    </a>
+                  </div>
                 </div>
               </div>
             </article>
@@ -229,8 +490,8 @@
       </main>
 
       <footer class="footer">
+        <p class="footer__eyebrow">¿Construimos algo juntos?</p>
         <h2 class="footer__title">Contacto</h2>
-
         <a class="footer__email" href="mailto:juanandres9923@hotmail.com">
           juanandres9923@hotmail.com
         </a>
@@ -239,49 +500,36 @@
           <li class="footer__social-item">
             <a
               class="footer__social-link"
-              href="#"
+              href="https://www.linkedin.com/in/juanandresardila/"
               target="_blank"
-              aria-label="LinkedIn"
-              ><img
+              rel="noopener noreferrer"
+            >
+              <img
                 class="footer__social-icon"
                 src="./images/linkedin.svg"
-                alt="linkedin"
-            /></a>
+                alt=""
+              />
+              LinkedIn
+            </a>
           </li>
           <li class="footer__social-item">
             <a
               class="footer__social-link"
-              href="#"
+              href="https://github.com/ja-ardila"
               target="_blank"
-              aria-label="Facebook"
-              ><img
+              rel="noopener noreferrer"
+            >
+              <img
                 class="footer__social-icon"
-                src="./images/facebook.svg"
-                alt="facebook"
-            /></a>
-          </li>
-          <li class="footer__social-item">
-            <a
-              class="footer__social-link"
-              href="#"
-              target="_blank"
-              aria-label="Instagram"
-              ><img
-                class="footer__social-icon"
-                src="./images/instagram.svg"
-                alt="instagram"
-            /></a>
-          </li>
-          <li class="footer__social-item">
-            <a
-              class="footer__social-link"
-              href="#"
-              target="_blank"
-              aria-label="X"
-              ><img class="footer__social-icon" src="./images/x.svg" alt="x"
-            /></a>
+                src="./images/github.svg"
+                alt=""
+              />
+              GitHub
+            </a>
           </li>
         </ul>
+
+        <p class="footer__copyright">© <span id="current-year"></span> Juan Andrés Ardila</p>
       </footer>
     </div>
   </body>
