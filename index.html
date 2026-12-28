@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portafolio de Juan Andrés Ardila, desarrollador full-stack con experiencia en React, Angular, TypeScript y Node.js."
+      data-i18n-content="description"
+      content="Portafolio de Juan Andrés Ardila, desarrollador full-stack con experiencia en gestión de proyectos de ingeniería, Angular, React y Node.js."
     />
-    <title>Juan Andrés Ardila | Desarrollador Full-Stack</title>
+    <title data-i18n="title">Juan Andrés Ardila | Desarrollador Full-Stack</title>
     <script>
       (() => {
         try {
@@ -24,11 +25,29 @@
     </script>
     <link rel="stylesheet" href="./styles/index.css" />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <script src="./scripts/english.js" defer></script>
     <script src="./scripts/index.js" defer></script>
   </head>
   <body>
     <div class="page">
       <div class="page__toolbar">
+        <nav class="language" aria-label="Idioma" data-i18n-label="language">
+          <a
+            class="language__link"
+            href="?lang=es"
+            lang="es"
+            hreflang="es"
+            aria-label="Español"
+            aria-current="page"
+          >ES</a>
+          <a
+            class="language__link"
+            href="?lang=en"
+            lang="en"
+            hreflang="en"
+            aria-label="English"
+          >EN</a>
+        </nav>
         <button class="theme-toggle" type="button" aria-pressed="false">
           <span class="theme-toggle__icon" aria-hidden="true">☀</span>
           <span class="theme-toggle__label">Tema claro</span>
@@ -37,31 +56,29 @@
 
       <header class="hero">
         <div class="hero__content">
-          <p class="hero__eyebrow">Hola, soy</p>
+          <p class="hero__eyebrow" data-i18n="hello">Hola, soy</p>
           <h1 class="hero__title">Juan Andrés<br />Ardila</h1>
 
-          <p class="hero__subtitle">
+          <p class="hero__subtitle" data-i18n="role">
             Desarrollador Full-Stack | TypeScript, React, Angular y Node.js
           </p>
 
-          <p class="hero__description">
-            Desarrollo aplicaciones web de extremo a extremo, desde interfaces
-            responsivas y accesibles hasta APIs REST con autenticación y
-            persistencia de datos. He trabajado con React, Angular, TypeScript,
-            Node.js y MongoDB en proyectos individuales y de equipo, aplicando
-            validaciones, pruebas automatizadas y una organización de código
-            clara. Me motiva convertir necesidades complejas en experiencias
-            simples, útiles y confiables.
+          <p class="hero__description" data-i18n="intro">
+            Busco un puesto como desarrollador full-stack. He coordinado
+            equipos técnicos y trabajado directamente con clientes en proyectos
+            de ingeniería. Durante mi maestría en Ingeniería de Software en la
+            Universidad de los Andes, creé un panel en Angular para consultar
+            existencias y localizar productos en una sola búsqueda.
           </p>
 
-          <nav class="hero__links" aria-label="Enlaces principales">
+          <nav class="hero__links" aria-label="Enlaces principales" data-i18n-label="mainLinks">
             <a
               class="hero__link"
               href="./cv.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span class="hero__link-text">Ver CV</span>
+              <span class="hero__link-text" data-i18n="cv">Ver CV (inglés)</span>
             </a>
 
             <a
@@ -74,7 +91,7 @@
             </a>
 
             <a class="hero__link" href="mailto:juanandres9923@hotmail.com">
-              <span class="hero__link-text">Hablemos</span>
+              <span class="hero__link-text" data-i18n="talk">Hablemos</span>
             </a>
           </nav>
         </div>
@@ -89,10 +106,10 @@
       <main>
         <section class="skills" aria-labelledby="skills-title">
           <div class="section-heading">
-            <h2 class="section-title" id="skills-title">
+            <h2 class="section-title" id="skills-title" data-i18n="skills">
               Habilidades y herramientas
             </h2>
-            <p class="section-heading__description">
+            <p class="section-heading__description" data-i18n="skillsSummary">
               Tecnologías que he aplicado en productos full-stack, interfaces
               empresariales y flujos de calidad de software.
             </p>
@@ -221,10 +238,10 @@
 
         <section class="projects" aria-labelledby="projects-title">
           <div class="section-heading">
-            <h2 class="section-title" id="projects-title">
+            <h2 class="section-title" id="projects-title" data-i18n="projects">
               Proyectos destacados
             </h2>
-            <p class="section-heading__description">
+            <p class="section-heading__description" data-i18n="projectsSummary">
               Una selección de aplicaciones que muestran mi trabajo en
               frontend, backend, integración de APIs y calidad de software.
             </p>
@@ -236,23 +253,27 @@
                 <img
                   class="project-card__image"
                   src="./images/project-ccp.png"
+                  data-i18n-alt="ccpAlt"
                   alt="Interfaz de generación de rutas de entrega de CCP"
                 />
               </div>
 
               <div class="project-card__content">
-                <p class="project-card__eyebrow">
+                <p class="project-card__eyebrow" data-i18n="ccpCategory">
                   Proyecto final de maestría · Trabajo en equipo
                 </p>
-                <h3 class="project-card__title">
+                <h3 class="project-card__title" data-i18n="ccpTitle">
                   CCP — Plataforma de gestión comercial
                 </h3>
-                <ul class="project-card__tech-list" aria-label="Tecnologías">
+                <ul class="project-card__tech-list"
+                  aria-label="Tecnologías"
+                  data-i18n-label="technologies"
+                >
                   <li class="project-card__tech">Angular</li>
                   <li class="project-card__tech">TypeScript</li>
                   <li class="project-card__tech">Playwright</li>
                 </ul>
-                <p class="project-card__description">
+                <p class="project-card__description" data-i18n="ccpSummary">
                   Desarrollé el panel web de CCP para que los administradores
                   pudieran consultar existencias por bodega, asignar metas de
                   venta y generar rutas de entrega.
@@ -262,9 +283,11 @@
                   type="button"
                   aria-haspopup="dialog"
                   aria-controls="details-ccp"
+                  data-i18n-label="ccpReadMore"
                   aria-label="Leer más sobre CCP — Plataforma de gestión comercial"
                 >
-                  Leer más <span aria-hidden="true">→</span>
+                  <span data-i18n="readMore">Leer más</span>
+                  <span aria-hidden="true">→</span>
                 </button>
 
                 <dialog
@@ -274,7 +297,7 @@
                 >
                   <div class="project-dialog__panel">
                     <header class="project-dialog__header">
-                      <h3 class="project-dialog__title" id="title-ccp">
+                      <h3 class="project-dialog__title" data-i18n="ccpTitle" id="title-ccp">
                         CCP — Plataforma de gestión comercial
                       </h3>
                       <form method="dialog">
@@ -282,6 +305,7 @@
                           class="project-dialog__close"
                           type="submit"
                           aria-label="Cerrar ventana"
+                          data-i18n-label="close"
                           autofocus
                         >
                           ×
@@ -289,15 +313,19 @@
                       </form>
                     </header>
                     <div class="project-dialog__body" tabindex="0">
-                      <h4 class="project-dialog__heading">El problema</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="problem">
+                        El problema
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="ccpDetail1">
                         CCP distribuye productos en varios países. Para confirmar
                         un pedido, el equipo de ventas necesitaba saber qué
                         bodega tenía suficientes unidades. A su vez, el personal
                         de bodega necesitaba ubicar el producto en los estantes.
                       </p>
-                      <h4 class="project-dialog__heading">Mi responsabilidad en el equipo</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="teamRole">
+                        Mi responsabilidad en el equipo
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="ccpDetail2">
                         El equipo dividió la plataforma en tres partes: el
                         servidor, la aplicación móvil y el panel web. Me
                         encargué del panel en Angular. Lo conecté con las API
@@ -306,16 +334,20 @@
                         inventario. También adapté la interfaz a tres idiomas
                         e incorporé un modo de alto contraste.
                       </p>
-                      <h4 class="project-dialog__heading">Cómo resolví la búsqueda</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="search">
+                        Cómo resolví la búsqueda
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="ccpDetail3">
                         Permití buscar por nombre o código de barras. Organicé
                         los resultados por bodega y mostré la cantidad
                         disponible junto con el pasillo, el estante y el nivel.
                         Así, quien prepara el pedido puede localizar el producto
                         desde la misma consulta.
                       </p>
-                      <h4 class="project-dialog__heading">Cómo lo comprobé</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="verification">
+                        Cómo lo comprobé
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="ccpDetail4">
                         Con Playwright automaticé la búsqueda de un producto
                         recién registrado por nombre y por código. También probé
                         el caso de un producto inexistente para comprobar que la
@@ -328,13 +360,14 @@
                 <div class="project-card__footer">
                   <p class="project-card__status">
                     <span class="project-card__status-dot"></span>
-                    Código disponible · demo no pública
+                    <span data-i18n="ccpStatus">Código disponible · demo no pública</span>
                   </p>
                   <div class="project-card__links">
                     <a
                       class="project-card__link project-card__link_type_demo"
                       href="./guia-usuario-ccp.pdf"
                       aria-label="Ver guía (PDF) de usuario de CCP"
+                      data-i18n-label="guideLabel"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -342,7 +375,7 @@
                         class="project-card__link-icon project-card__link-icon_type_external"
                         aria-hidden="true"
                       ></span>
-                      Ver guía (PDF)
+                      <span data-i18n="guide">Ver guía (PDF)</span>
                     </a>
                     <a
                       class="project-card__link project-card__link_type_github"
@@ -354,7 +387,7 @@
                         class="project-card__link-icon project-card__link-icon_type_github"
                         aria-hidden="true"
                       ></span>
-                      Ver código
+                      <span data-i18n="code">Ver código</span>
                     </a>
                   </div>
                 </div>
@@ -367,18 +400,22 @@
                   class="project-card__image"
                   src="./images/project-around-full.png"
                   alt="Perfil y galería de lugares de Around the U.S."
+                  data-i18n-alt="aroundAlt"
                 />
               </div>
 
               <div class="project-card__content">
-                <p class="project-card__eyebrow">Aplicación full-stack</p>
+                <p class="project-card__eyebrow" data-i18n="aroundCategory">Aplicación full-stack</p>
                 <h3 class="project-card__title">Around the U.S.</h3>
-                <ul class="project-card__tech-list" aria-label="Tecnologías">
+                <ul class="project-card__tech-list"
+                  aria-label="Tecnologías"
+                  data-i18n-label="technologies"
+                >
                   <li class="project-card__tech">React</li>
                   <li class="project-card__tech">Node.js</li>
                   <li class="project-card__tech">MongoDB</li>
                 </ul>
-                <p class="project-card__description">
+                <p class="project-card__description" data-i18n="aroundSummary">
                   Construí una aplicación para guardar fotos de lugares en una
                   galería privada. Desarrollé la interfaz y la API para que cada
                   persona pudiera editar su perfil y administrar sus propias
@@ -389,9 +426,11 @@
                   type="button"
                   aria-haspopup="dialog"
                   aria-controls="details-around"
+                  data-i18n-label="aroundReadMore"
                   aria-label="Leer más sobre Around the U.S."
                 >
-                  Leer más <span aria-hidden="true">→</span>
+                  <span data-i18n="readMore">Leer más</span>
+                  <span aria-hidden="true">→</span>
                 </button>
 
                 <dialog
@@ -409,6 +448,7 @@
                           class="project-dialog__close"
                           type="submit"
                           aria-label="Cerrar ventana"
+                          data-i18n-label="close"
                           autofocus
                         >
                           ×
@@ -416,31 +456,39 @@
                       </form>
                     </header>
                     <div class="project-dialog__body" tabindex="0">
-                      <h4 class="project-dialog__heading">El problema</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="problem">
+                        El problema
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="aroundDetail1">
                         Cada persona debía poder volver a su galería después de
                         cerrar el navegador y encontrar sus fotos. Al mismo
                         tiempo, una cuenta debía tener acceso únicamente a su
                         propia colección.
                       </p>
-                      <h4 class="project-dialog__heading">Qué desarrollé</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="built">
+                        Qué desarrollé
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="aroundDetail2">
                         Creé el registro, el inicio de sesión y la edición del
                         perfil en React. Construí la API con Express y guardé los
                         perfiles y los enlaces de las fotos en MongoDB. Cuando
                         una persona vuelve a la aplicación, verifico su sesión
                         en el servidor antes de cargar su galería.
                       </p>
-                      <h4 class="project-dialog__heading">Cómo protegí las fotos</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="privacy">
+                        Cómo protegí las fotos
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="aroundDetail3">
                         Una persona puede enviar una solicitud de borrado
                         directamente al servidor, aunque la interfaz oculte el
                         botón. Por eso hice que la API comprobara quién había
                         iniciado sesión y quién era el dueño de la foto antes de
                         permitir el cambio.
                       </p>
-                      <h4 class="project-dialog__heading">Cómo lo comprobé</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="verification">
+                        Cómo lo comprobé
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="aroundDetail4">
                         En Postman intenté eliminar una foto desde otra cuenta.
                         La API rechazó la operación con el código 403 y conservó
                         la foto. También comprobé que una solicitud sin sesión
@@ -453,7 +501,7 @@
                 <div class="project-card__footer">
                   <p class="project-card__status">
                     <span class="project-card__status-dot"></span>
-                    Demo en video · servicios en pausa
+                    <span data-i18n="aroundStatus">Demo en video · servicios en pausa</span>
                   </p>
                   <div class="project-card__links">
                     <a
@@ -466,7 +514,7 @@
                         class="project-card__link-icon project-card__link-icon_type_external"
                         aria-hidden="true"
                       ></span>
-                      Ver demo
+                      <span data-i18n="demo">Ver demo</span>
                     </a>
                     <a
                       class="project-card__link project-card__link_type_github"
@@ -478,7 +526,7 @@
                         class="project-card__link-icon project-card__link-icon_type_github"
                         aria-hidden="true"
                       ></span>
-                      Ver código
+                      <span data-i18n="code">Ver código</span>
                     </a>
                   </div>
                 </div>
@@ -491,18 +539,22 @@
                   class="project-card__image"
                   src="./images/project-poke-library.jpg"
                   alt="Página principal de Poké Library"
+                  data-i18n-alt="pokeAlt"
                 />
               </div>
 
               <div class="project-card__content">
-                <p class="project-card__eyebrow">Frontend con API pública</p>
+                <p class="project-card__eyebrow" data-i18n="pokeCategory">Frontend con API pública</p>
                 <h3 class="project-card__title">Poké Library</h3>
-                <ul class="project-card__tech-list" aria-label="Tecnologías">
+                <ul class="project-card__tech-list"
+                  aria-label="Tecnologías"
+                  data-i18n-label="technologies"
+                >
                   <li class="project-card__tech">React</li>
                   <li class="project-card__tech">TypeScript</li>
                   <li class="project-card__tech">PokéAPI</li>
                 </ul>
-                <p class="project-card__description">
+                <p class="project-card__description" data-i18n="pokeSummary">
                   Desarrollé un catálogo de los 151 Pokémon de Kanto. Desde las
                   primeras 12 fichas, puedes buscar por nombre o número y
                   filtrar por cualquiera de los 17 tipos presentes en la región.
@@ -512,9 +564,11 @@
                   type="button"
                   aria-haspopup="dialog"
                   aria-controls="details-poke"
+                  data-i18n-label="pokeReadMore"
                   aria-label="Leer más sobre Poké Library"
                 >
-                  Leer más <span aria-hidden="true">→</span>
+                  <span data-i18n="readMore">Leer más</span>
+                  <span aria-hidden="true">→</span>
                 </button>
 
                 <dialog
@@ -532,6 +586,7 @@
                           class="project-dialog__close"
                           type="submit"
                           aria-label="Cerrar ventana"
+                          data-i18n-label="close"
                           autofocus
                         >
                           ×
@@ -539,31 +594,39 @@
                       </form>
                     </header>
                     <div class="project-dialog__body" tabindex="0">
-                      <h4 class="project-dialog__heading">El problema</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="problem">
+                        El problema
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="pokeDetail1">
                         Pikachu es el número 25 de la Pokédex. Si el filtro de
                         tipo eléctrico solo revisara las primeras 12 tarjetas,
                         dejaría fuera a Pikachu y mostraría una lista vacía.
                         Quería que cada filtro cubriera todo el catálogo desde
                         la primera consulta.
                       </p>
-                      <h4 class="project-dialog__heading">Qué desarrollé</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="built">
+                        Qué desarrollé
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="pokeDetail2">
                         Construí el catálogo y las fichas de detalle con React y
                         TypeScript. Integré PokéAPI y adapté sus respuestas para
                         mostrar nombres, imágenes, habilidades y estadísticas en
                         un formato común. Para las descripciones, di prioridad
                         al español y usé el inglés como alternativa.
                       </p>
-                      <h4 class="project-dialog__heading">Cómo resolví el filtrado</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="filters">
+                        Cómo resolví el filtrado
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="pokeDetail3">
                         Preparé un índice que relaciona cada tipo con los
                         números de sus Pokémon. Al elegir un tipo, la aplicación
                         consulta hasta 12 coincidencias por vez. Así se puede
                         explorar ese grupo sin cargar primero los 151 Pokémon.
                       </p>
-                      <h4 class="project-dialog__heading">Qué pasa si falla una consulta</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="retry">
+                        Qué pasa si falla una consulta
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="pokeDetail4">
                         Dejé la consulta de la descripción y el hábitat para
                         cuando se abre la ficha. Si falla, la persona puede
                         reintentar esa parte mientras sigue viendo las
@@ -577,7 +640,7 @@
                 <div class="project-card__footer">
                   <p class="project-card__status">
                     <span class="project-card__status-dot"></span>
-                    En desarrollo · código disponible
+                    <span data-i18n="pokeStatus">En desarrollo · código disponible</span>
                   </p>
                   <div class="project-card__links">
                     <a
@@ -590,7 +653,7 @@
                         class="project-card__link-icon project-card__link-icon_type_github"
                         aria-hidden="true"
                       ></span>
-                      Ver código
+                      <span data-i18n="code">Ver código</span>
                     </a>
                   </div>
                 </div>
@@ -603,18 +666,22 @@
                   class="project-card__image"
                   src="./images/project-cafe.png"
                   alt="Página web de una cafetería"
+                  data-i18n-alt="cafeAlt"
                 />
               </div>
 
               <div class="project-card__content">
-                <p class="project-card__eyebrow">Landing page responsiva</p>
-                <h3 class="project-card__title">Página web de una cafetería</h3>
-                <ul class="project-card__tech-list" aria-label="Tecnologías">
+                <p class="project-card__eyebrow" data-i18n="cafeCategory">Landing page responsiva</p>
+                <h3 class="project-card__title" data-i18n="cafeTitle">Página web de una cafetería</h3>
+                <ul class="project-card__tech-list"
+                  aria-label="Tecnologías"
+                  data-i18n-label="technologies"
+                >
                   <li class="project-card__tech">HTML</li>
                   <li class="project-card__tech">CSS</li>
                   <li class="project-card__tech">BEM</li>
                 </ul>
-                <p class="project-card__description">
+                <p class="project-card__description" data-i18n="cafeSummary">
                   Convertí el diseño de la cafetería Triple Espresso en una
                   página donde los visitantes pueden consultar el horario y la
                   dirección, y completar un formulario de reserva.
@@ -624,9 +691,11 @@
                   type="button"
                   aria-haspopup="dialog"
                   aria-controls="details-cafe"
+                  data-i18n-label="cafeReadMore"
                   aria-label="Leer más sobre la página web de una cafetería"
                 >
-                  Leer más <span aria-hidden="true">→</span>
+                  <span data-i18n="readMore">Leer más</span>
+                  <span aria-hidden="true">→</span>
                 </button>
 
                 <dialog
@@ -636,7 +705,7 @@
                 >
                   <div class="project-dialog__panel">
                     <header class="project-dialog__header">
-                      <h3 class="project-dialog__title" id="title-cafe">
+                      <h3 class="project-dialog__title" data-i18n="cafeTitle" id="title-cafe">
                         Página web de una cafetería
                       </h3>
                       <form method="dialog">
@@ -644,6 +713,7 @@
                           class="project-dialog__close"
                           type="submit"
                           aria-label="Cerrar ventana"
+                          data-i18n-label="close"
                           autofocus
                         >
                           ×
@@ -651,30 +721,38 @@
                       </form>
                     </header>
                     <div class="project-dialog__body" tabindex="0">
-                      <h4 class="project-dialog__heading">El objetivo</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="objective">
+                        El objetivo
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="cafeDetail1">
                         Quien planea una visita a Triple Espresso necesita saber
                         dónde queda la cafetería, cuándo abre y cómo solicitar
                         una mesa. El reto era dar acceso a esos datos desde la
                         portada y respetar el diseño recibido.
                       </p>
-                      <h4 class="project-dialog__heading">Qué desarrollé</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="built">
+                        Qué desarrollé
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="cafeDetail2">
                         Maqueté la página con HTML y CSS. Coloqué los horarios y
                         la dirección en la portada y añadí un enlace que lleva
                         directamente al formulario. Usé Flexbox para distribuir
                         el contenido y organicé los estilos de la navegación, el
                         formulario y el pie de página con la metodología BEM.
                       </p>
-                      <h4 class="project-dialog__heading">Cómo guié la reserva</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="form">
+                        Cómo guié la reserva
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="cafeDetail3">
                         Asocié cada campo con su etiqueta e incorporé controles
                         de fecha, hora y correo electrónico. Usé la validación
                         del navegador para exigir los datos de contacto y
                         limitar cada solicitud a grupos de una a ocho personas.
                       </p>
-                      <h4 class="project-dialog__heading">Alcance de la demo</h4>
-                      <p class="project-dialog__text">
+                      <h4 class="project-dialog__heading" data-i18n="scope">
+                        Alcance de la demo
+                      </h4>
+                      <p class="project-dialog__text" data-i18n="cafeDetail4">
                         Publiqué la página en GitHub Pages. La demo permite
                         completar y validar el formulario. La disponibilidad de
                         mesas y la confirmación de reservas quedan pendientes de
@@ -689,7 +767,7 @@
                     <span
                       class="project-card__status-dot project-card__status-dot_type_live"
                     ></span>
-                    Demo en vivo
+                    <span data-i18n="cafeStatus">Demo en vivo</span>
                   </p>
                   <div class="project-card__links">
                     <a
@@ -702,7 +780,7 @@
                         class="project-card__link-icon project-card__link-icon_type_external"
                         aria-hidden="true"
                       ></span>
-                      Ver demo
+                      <span data-i18n="demo">Ver demo</span>
                     </a>
                     <a
                       class="project-card__link project-card__link_type_github"
@@ -714,7 +792,7 @@
                         class="project-card__link-icon project-card__link-icon_type_github"
                         aria-hidden="true"
                       ></span>
-                      Ver código
+                      <span data-i18n="code">Ver código</span>
                     </a>
                   </div>
                 </div>
@@ -725,8 +803,8 @@
       </main>
 
       <footer class="footer">
-        <p class="footer__eyebrow">¿Construimos algo juntos?</p>
-        <h2 class="footer__title">Contacto</h2>
+        <p class="footer__eyebrow" data-i18n="invitation">¿Construimos algo juntos?</p>
+        <h2 class="footer__title" data-i18n="contact">Contacto</h2>
         <a class="footer__email" href="mailto:juanandres9923@hotmail.com">
           juanandres9923@hotmail.com
         </a>

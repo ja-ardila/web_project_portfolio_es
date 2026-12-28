@@ -7,12 +7,23 @@ const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 const updateThemeToggle = () => {
   const isDark = document.documentElement.dataset.theme === "dark";
-  const nextThemeLabel = isDark ? "claro" : "oscuro";
+  const nextTheme = isDark ? "light" : "dark";
+  const labels = {
+    es: {
+      light: ["Tema claro", "Cambiar a tema claro"],
+      dark: ["Tema oscuro", "Cambiar a tema oscuro"],
+    },
+    en: {
+      light: ["Light theme", "Switch to light theme"],
+      dark: ["Dark theme", "Switch to dark theme"],
+    },
+  };
+  const [label, action] = labels[document.documentElement.lang][nextTheme];
 
   themeToggle.setAttribute("aria-pressed", String(isDark));
-  themeToggle.setAttribute("aria-label", `Cambiar a tema ${nextThemeLabel}`);
+  themeToggle.setAttribute("aria-label", action);
   themeToggleIcon.textContent = isDark ? "☀" : "☾";
-  themeToggleLabel.textContent = `Tema ${nextThemeLabel}`;
+  themeToggleLabel.textContent = label;
 };
 
 const setTheme = (theme, persist = true) => {
@@ -47,7 +58,79 @@ colorSchemeQuery.addEventListener("change", (event) => {
   setTheme(event.matches ? "dark" : "light", false);
 });
 
-updateThemeToggle();
+const languageLinks = document.querySelectorAll(".language__link");
+const languageKey = "portfolio-language";
+
+// El HTML es la fuente en español, incluso si JavaScript está desactivado.
+const translations = [];
+const fields = [
+  ["data-i18n", null],
+  ["data-i18n-label", "aria-label"],
+  ["data-i18n-alt", "alt"],
+  ["data-i18n-content", "content"],
+];
+
+for (const [marker, attribute] of fields) {
+  document.querySelectorAll(`[${marker}]`).forEach((element) => {
+    const key = element.getAttribute(marker);
+    const es = attribute ? element.getAttribute(attribute) : element.textContent;
+    translations.push({ element, attribute, es, en: english[key] });
+  });
+}
+
+const setLanguage = (language) => {
+  document.documentElement.lang = language;
+  for (const entry of translations) {
+    const value = entry[language] ?? entry.es;
+    if (entry.attribute) {
+      entry.element.setAttribute(entry.attribute, value);
+    } else {
+      entry.element.textContent = value;
+    }
+  }
+
+  languageLinks.forEach((link) => {
+    if (link.lang === language) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+  updateThemeToggle();
+};
+
+const getInitialLanguage = () => {
+  const requested = new URLSearchParams(location.search).get("lang");
+  if (requested === "en" || requested === "es") {
+    return requested;
+  }
+  try {
+    return localStorage.getItem(languageKey) === "en" ? "en" : "es";
+  } catch {
+    return "es";
+  }
+};
+
+languageLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    setLanguage(link.lang);
+
+    const url = new URL(location.href);
+    url.searchParams.set("lang", link.lang);
+    history.replaceState(history.state, "", url);
+    try {
+      localStorage.setItem(languageKey, link.lang);
+    } catch {
+      // La URL conserva el idioma aunque el navegador bloquee el almacenamiento.
+    }
+  });
+});
+
+setLanguage(getInitialLanguage());
 
 document.querySelectorAll(".project-card__more").forEach((button) => {
   const dialog = document.getElementById(button.getAttribute("aria-controls"));
