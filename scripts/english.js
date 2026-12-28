@@ -9,6 +9,7 @@ const english = {
     "I’m looking for a full-stack developer role. As a project engineer, I’ve coordinated technical teams and worked directly with clients. For my master’s project in Software Engineering at Universidad de los Andes, I built an Angular dashboard that lets warehouse staff check stock levels and locate products in a single search.",
   mainLinks: "Main links",
   cv: "View résumé",
+  cvPath: "./cv-en.pdf",
   talk: "Let’s talk",
   skills: "Skills and tools",
   skillsSummary:

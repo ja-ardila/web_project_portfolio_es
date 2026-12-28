@@ -68,6 +68,7 @@ const fields = [
   ["data-i18n-label", "aria-label"],
   ["data-i18n-alt", "alt"],
   ["data-i18n-content", "content"],
+  ["data-i18n-href", "href"],
 ];
 
 for (const [marker, attribute] of fields) {
@@ -80,6 +81,7 @@ for (const [marker, attribute] of fields) {
 
 const setLanguage = (language) => {
   document.documentElement.lang = language;
+  document.querySelector("[data-i18n-href='cvPath']").hreflang = language;
   for (const entry of translations) {
     const value = entry[language] ?? entry.es;
     if (entry.attribute) {
